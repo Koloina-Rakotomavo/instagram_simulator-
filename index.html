@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Studio Feed">
 <title>Studio Feed — simulateur de grille Instagram</title>
 <style>
+[hidden] { display: none !important; }
 :root{
   color-scheme:light;
   --bg:#fafafa;
@@ -250,26 +251,26 @@ input:focus,textarea:focus,select:focus{border-color:#a8a8a8}
 <main class="shell">
 <aside class="panel">
  <div class="import-panel">
-  <h1>Imagine ton feed.</h1><p class="muted">Importe un compte public ou tes propres images.</p>
-  <div class="url-box"><div class="eyebrow">Importer une grille publique</div>
+  <h1>Imagine ton feed.</h1><p class="muted">Ajoute tes photos, organise ta grille et prévisualise ton profil.</p>
+  <div class="url-box" hidden aria-hidden="true"><div class="eyebrow">Importer une grille publique</div>
    <label class="field" for="profileUrl" style="margin:0 0 5px">URL du profil Instagram</label>
    <input id="profileUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://www.instagram.com/nomducompte/">
    <div class="import-row"><select id="importLimit" aria-label="Nombre de publications"><option value="12">12 posts</option><option value="24">24 posts</option><option value="36">36 posts</option></select><button class="primary" id="importUrl">Importer le profil</button></div>
    <div class="hint" style="margin-top:9px">Compte public uniquement. Nécessite de relier le service d’import (voir « Connexion Instagram » en bas).</div>
   </div>
   <div class="message" id="status" role="status" aria-live="polite"></div>
-  <div class="divider-text">OU</div>
+  <div class="divider-text" hidden aria-hidden="true">OU</div>
   <label class="file-label primary">＋ Ajouter des images (photos ou couvertures)<input id="images" type="file" accept="image/*" multiple></label>
  </div>
  <div class="edit-panel">
   <div class="mobile-only" style="display:none"><div class="section-head" style="margin:0 0 8px">Modifier ma composition</div><label class="file-label primary">＋ Ajouter mes visuels<input id="imagesMobile" type="file" accept="image/*" multiple></label><p class="hint" style="margin:8px 0">Sélectionne une publication, puis touche sa nouvelle place, ou utilise les flèches sous chaque image.</p></div>
-  <div class="action-grid"><button id="undo" disabled>↶ Annuler</button><button id="export">Enregistrer le projet</button><button id="shareProject">Partager / Fichiers</button><label class="file-label">Ouvrir un projet<input id="project" type="file" accept=".json,application/json"></label><button id="reset">Réinitialiser</button><label class="file-label">Importer JSON Instagram<input id="instagramJson" type="file" accept=".json,application/json"></label></div>
-  <label class="hint" style="display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px;cursor:pointer">
+  <div class="action-grid"><button id="undo" disabled>↶ Annuler</button><button id="export">Enregistrer le projet</button><button id="shareProject">Partager / Fichiers</button><label class="file-label">Ouvrir un projet<input id="project" type="file" accept=".json,application/json"></label><button id="reset">Réinitialiser</button><label class="file-label" hidden aria-hidden="true">Importer JSON Instagram<input id="instagramJson" type="file" accept=".json,application/json"></label></div>
+  <label class="hint" hidden aria-hidden="true" style="display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px;cursor:pointer">
     <input id="autoFetchImages" type="checkbox" checked style="margin-top:4px;accent-color:#0095f6;flex:none">
     <span><strong>Récupérer les miniatures automatiquement</strong><span style="display:block;margin-top:3px">Gratuit et sans configuration : utilise un service tiers d’images publiques (wsrv.nl). Son accès à Instagram peut toutefois échouer.</span></span>
   </label>
-  <label class="file-label" style="margin-top:10px;width:100%">Compléter les photos du JSON<input id="repairImages" type="file" accept="image/*" multiple></label>
-  <p class="hint" style="margin:6px 0 0">Après l’import JSON, sélectionne tes photos dans l’ordre de la grille. Le profil et les publications restent inchangés.</p>
+  <label class="file-label" hidden aria-hidden="true" style="margin-top:10px;width:100%">Compléter les photos du JSON<input id="repairImages" type="file" accept="image/*" multiple></label>
+  <p class="hint" hidden aria-hidden="true" style="margin:6px 0 0">Après l’import JSON, sélectionne tes photos dans l’ordre de la grille. Le profil et les publications restent inchangés.</p>
   <details class="fold"><summary>Personnaliser le profil</summary><div class="fold-content">
    <label class="field" for="username">Nom d’utilisateur</label><input type="text" id="username" maxlength="50" value="ton.compte">
    <label class="field" for="displayName">Nom affiché</label><input type="text" id="displayName" maxlength="100" placeholder="Ton nom ou ton activité">
@@ -282,7 +283,7 @@ Une phrase pour présenter ton activité.
    <label class="field" for="ratio">Format des miniatures</label><select id="ratio"><option value="3/4">Portrait 3:4</option><option value="1/1">Carré 1:1</option><option value="4/5">Portrait 4:5</option></select>
   </div></details>
   <details class="fold"><summary>Stories à la une</summary><div class="fold-content"><p class="hint">Modifie les titres, les images et leur ordre.</p><div id="storyEditors"></div><button id="addStory" class="mini-btn" style="margin-top:9px;width:100%">＋ Ajouter une story</button></div></details>
-  <details class="fold" id="backendDetails"><summary>Connexion Instagram</summary><div class="fold-content">
+  <details class="fold" id="backendDetails" hidden aria-hidden="true"><summary>Connexion Instagram</summary><div class="fold-content">
    <p class="hint">Pour importer un profil à partir de son URL, connecte l’adresse d’un service d’import protégé. Le fichier ZIP contient le code Cloudflare Worker correspondant et la notice de déploiement.</p>
    <label class="field" for="apiEndpoint">URL du service d’import (Worker)</label><input type="url" id="apiEndpoint" placeholder="https://studio-feed-import.toncompte.workers.dev">
    <label class="field" for="apiPasscode">Code d’accès au service (obligatoire)</label><input type="password" id="apiPasscode" autocomplete="off" placeholder="Code configuré sur le Worker">
@@ -297,7 +298,7 @@ Une phrase pour présenter ton activité.
  <div class="grid-heading"><span>▦ PUBLICATIONS</span><span class="subtle" id="selectionHint">Touchez pour sélectionner</span></div>
  <div class="grid" id="grid"></div><p class="grid-notice" id="gridNote"></p><p class="end-note">Aperçu indépendant d’Instagram. Modifier la grille ici ne modifie pas le vrai compte.</p>
 </section>
-</main><footer class="footer">Studio Feed · version iPhone · import public optionnel</footer>
+</main><footer class="footer">Studio Feed · Prévisualisation de grille Instagram</footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);const defaultStories=()=>[{title:'À propos',symbol:'✦',cover:''},{title:'Inspiration',symbol:'♡',cover:''},{title:'Actualités',symbol:'☀',cover:''}];
@@ -370,7 +371,7 @@ function moveStory(a,b){if(b<0||b>=stories.length)return;stories.splice(b,0,stor
 function renderStoryEditors(){const root=$('storyEditors');root.replaceChildren();stories.forEach((story,i)=>{const box=document.createElement('div');box.className='story-editor';const label=document.createElement('label');label.className='field';label.htmlFor='story-title-'+i;label.textContent='Story '+(i+1);const input=document.createElement('input');input.type='text';input.id=label.htmlFor;input.maxLength=40;input.value=story.title;input.oninput=()=>{story.title=input.value;renderStories()};const controls=document.createElement('div');controls.className='story-controls';const upload=document.createElement('label');upload.className='file-label';upload.textContent='Couverture';const file=document.createElement('input');file.type='file';file.accept='image/*';file.onchange=async()=>{try{if(file.files[0]){story.cover=await readImage(file.files[0]);renderStories()}}catch(e){show(e.message,true)}file.value=''};upload.append(file);controls.append(upload);for(let [txt,title,fn] of [['←','Avant',()=>moveStory(i,i-1)],['→','Après',()=>moveStory(i,i+1)],['×','Supprimer',()=>{stories.splice(i,1);renderStoryEditors();renderStories()}]]){const b=document.createElement('button');b.textContent=txt;b.title=title;b.setAttribute('aria-label',title+' story '+(i+1));b.onclick=fn;controls.append(b)}box.append(label,input,controls);root.append(box)})}
 $('addStory').onclick=()=>{if(stories.length>=30){show('30 stories à la une maximum.',true);return}stories.push({title:'Nouvelle story',cover:'',symbol:'✦'});renderStoryEditors();renderStories();const el=$('story-title-'+(stories.length-1));el.focus();el.select()};
 $('undo').onclick=()=>{const state=undoStack.pop();if(!state)return;posts=state.posts;examples=state.examples;selected=state.selected;render();$('undo').disabled=!undoStack.length;show('Dernière modification annulée.')};
-$('reset').onclick=()=>{if(confirm('Effacer cette composition et revenir aux exemples ? Pense à enregistrer ton projet.')){avatar='';stories=defaultStories();$('username').value='ton.compte';$('displayName').value='';$('followers').value=1248;$('following').value=386;$('bio').value='Ton nom · ton univers\nUne phrase pour présenter ton activité.\n↓ Découvrir mes projets';
+$('reset').onclick=()=>{if(confirm('Effacer cette composition et revenir aux exemples ? Pense à enregistrer ton projet.')){avatar='';stories=defaultStories();$('username').value='ton.compte';$('displayName').value='';$('followers').value=1248;$('following').value=386;$('bio').value='Ton nom · ton univers\nUne phrase pour présenter ton activité.\n↓ Découvrir mes projets';renderStoryEditors();demo();show('Exemples restaurés.')}};
 $('repairImages').onchange=async e=>{
  const files=Array.from(e.target.files||[]);
  e.target.value='';
@@ -390,8 +391,6 @@ $('repairImages').onchange=async e=>{
  render();
  show(ready.length+' photo(s) ajoutée(s) dans l’ordre de la grille. Enregistre le projet pour les garder.');
 };
-
-renderStoryEditors();demo();show('Exemples restaurés.')}};
 function extractUsername(raw){let s=raw.trim();if(!s)throw Error('Colle l’URL d’un profil Instagram.');if(s.startsWith('@'))s='https://www.instagram.com/'+s.slice(1)+'/';if(/^(?:www\.)?instagram\.com\//i.test(s))s='https://'+s;let url;try{url=new URL(s)}catch{throw Error('URL Instagram invalide.')}if(url.protocol!=='https:'||!['instagram.com','www.instagram.com'].includes(url.hostname.toLowerCase()))throw Error('Utilise un lien instagram.com valide.');const parts=url.pathname.split('/').filter(Boolean);if(parts.length!==1||!parts[0].match(/^[A-Za-z0-9._]{1,30}$/)||['p','reels','reel','stories','explore','direct','accounts'].includes(parts[0].toLowerCase()))throw Error('Colle le lien d’un profil, pas d’une publication.');return parts[0]}
 function normalizePost(p){
  if(!p||typeof p!=='object')return null;
