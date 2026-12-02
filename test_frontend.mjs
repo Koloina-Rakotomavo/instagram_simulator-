@@ -37,3 +37,15 @@ test('le proxy image ne traite que les CDN Instagram et conserve les paramètres
  assert.equal(proxy('https://example.org/image.jpg'),'','Ne pas transférer des domaines arbitraires');
  assert.equal(proxy('http://scontent-fra3-2.cdninstagram.com/a.jpg'),'','Exiger HTTPS');
 });
+
+test('l’interface masque les fonctionnalités dépendantes d’un service externe',()=>{
+ assert.match(html,/\[hidden\]\s*\{\s*display:\s*none\s*!important/);
+ assert.match(html,/<div class="url-box" hidden aria-hidden="true">/);
+ assert.match(html,/<details class="fold" id="backendDetails" hidden aria-hidden="true">/);
+ assert.match(html,/<label class="file-label" hidden aria-hidden="true">Importer JSON Instagram/);
+ assert.match(html,/<label class="hint" hidden aria-hidden="true"[^>]*>\s*<input id="autoFetchImages"/);
+ assert.match(html,/<label class="file-label" hidden aria-hidden="true"[^>]*>Compléter les photos du JSON/);
+ for(const label of ['Ajouter des images','Personnaliser le profil','Stories à la une','Enregistrer le projet','Ouvrir un projet']){
+  assert.ok(html.includes(label),'Fonction principale absente : '+label);
+ }
+});
